@@ -1,17 +1,11 @@
-# Fresh project
+# Demonstration of `Cannot access 'X' before initialization` error in Fresh
 
-Your new Fresh project is ready to go. You can follow the Fresh "Getting
-Started" guide here: https://fresh.deno.dev/docs/getting-started
+- `deno task dev` - works
+- `deno task build` then `deno task start` - does not work
 
-### Usage
+Also, resetting to the initial commit or commenting out the use of sharp will result in a successful build.
 
-Make sure to install Deno:
-https://docs.deno.com/runtime/getting_started/installation
-
-Then start the project in development mode:
-
-```
-deno task dev
-```
-
-This will watch the project directory and restart as necessary.
+The issue probably stems from sharp being written in CJS. Still, it would be awesome
+if deno install or Fresh or the Fresh vite plugin could issue a warning when encoutering
+CJS, it is very difficult to debug when a project is working fine in development mode
+and then fails at _the very last step_.

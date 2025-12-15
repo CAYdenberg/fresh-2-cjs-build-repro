@@ -1,5 +1,6 @@
 import { App, staticFiles } from "fresh";
 import { define, type State } from "./utils.ts";
+import sharp from "sharp";
 
 export const app = new App<State>();
 
@@ -25,6 +26,18 @@ const exampleLoggerMiddleware = define.middleware((ctx) => {
   return ctx.next();
 });
 app.use(exampleLoggerMiddleware);
+
+app.get("/image", async () => {
+  const bytes = await Deno.readFile("./forest1.jpg");
+  const img = sharp(bytes);
+  const resized = await img.resize(250).toBuffer();
+  return new Response(resized, {
+    status: 200,
+    headers: {
+      "Content-Type": "image/jpeg",
+    },
+  });
+});
 
 // Include file-system based routes here
 app.fsRoutes();
